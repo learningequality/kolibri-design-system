@@ -39,7 +39,7 @@
         @keydown.up.prevent="highlightPreviousOption"
         @keydown.down.prevent="highlightNextOption"
         @keydown.self="highlightQuickMatch"
-        @keydown.esc.prevent="closeDropdown()"
+        @keydown.esc="onEscape"
       >
         <div
           v-if="label || $slots.default"
@@ -90,7 +90,11 @@
           <!-- Trick to stop keyboard events being propagated -->
           <span
             v-else
-            @keydown.stop
+            @keydown.enter.stop
+            @keydown.space.stop
+            @keydown.up.stop
+            @keydown.down.stop
+            @keydown.tab.stop
           >
             <KIconButton
               size="small"
@@ -125,6 +129,7 @@
               backgroundColor: 'var(--tokens-surface)',
               bottom: dropdownButtonBottom,
             }"
+            @mousedown.prevent
           >
             <ul
               ref="optionsList"
@@ -817,6 +822,14 @@
           this.selectHighlighted();
         } else {
           this.$refs.label.click();
+        }
+      },
+
+      onEscape(event) {
+        if (this.isDropdownOpen) {
+          event.preventDefault();
+          event.stopPropagation();
+          this.closeDropdown();
         }
       },
 
