@@ -14,7 +14,7 @@
           tabindex="-1"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="modal-title"
+          :aria-labelledby="`modal-title-${_uid}`"
           @keydown.esc.capture="escapePending = false"
           @keydown.esc="handleEscapeKeydown"
           @keyup.esc.stop="handleEscapeKeyup"
@@ -27,7 +27,7 @@
           >
             <!-- Modal Title -->
             <h1
-              id="modal-title"
+              :id="`modal-title-${_uid}`"
               ref="title"
               class="title"
               :style="titleStyles"
