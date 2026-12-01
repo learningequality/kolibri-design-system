@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1437]
+  - **Description:** build(deps): bump cross-spawn from 6.0.6 to 6.0.10
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1437]: https://github.com/learningequality/kolibri-design-system/pull/1437
+
+
+
 - [#1434]
   - **Description:** build(deps): bump css-element-queries from 1.2.0 to 1.2.3
   - **Products impact:** Dev Dependency upgrade
