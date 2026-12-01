@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1439]
+  - **Description:** build(deps): bump on-headers from 1.0.2 to 1.1.0
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1439]: https://github.com/learningequality/kolibri-design-system/pull/1439
+
+
+
 - [#1438]
   - **Description:** build(deps): bump ws from 7.5.10 to 7.5.14
   - **Products impact:** Dev Dependency upgrade
