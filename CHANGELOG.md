@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1434]
+  - **Description:** build(deps): bump css-element-queries from 1.2.0 to 1.2.3
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1434]: https://github.com/learningequality/kolibri-design-system/pull/1434
+
+
+
 - [#1397]
   - **Description:** `appearanceOverrides` becomes an inline style instead of a generated class. It no longer accepts a pseudo-class, a media query, or a nested element key. New `hoverColor` and `hoverBackgroundColor` props cover the hover state. The colors of each appearance now live in the style blocks, as `var(--k-button-*)` and `var(--k-tabs-*)` custom properties. No component calls `$computedClass` any more. Buttons take the shared focus ring, because `.button` no longer sets `outline: none`.
   - **Products impact:** updated API
