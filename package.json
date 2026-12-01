@@ -29,7 +29,7 @@
   ],
   "dependencies": {
     "aphrodite": "https://github.com/learningequality/aphrodite/",
-    "autosize": "3.0.21",
+    "autosize": "6.0.1",
     "color": "4.2.3",
     "css-element-queries": "1.2.3",
     "date-fns": "1.30.1",
