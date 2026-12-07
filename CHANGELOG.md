@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1449]
+  - **Description:** build(deps-dev): bump glob from 7.2.3 to 14.0.6
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1449]: https://github.com/learningequality/kolibri-design-system/pull/1449
+
+
+
 - [#1440]
   - **Description:** build(deps): bump terser from 4.8.1 to 4.8.2
   - **Products impact:** Dev Dependency upgrade
