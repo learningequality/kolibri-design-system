@@ -7,6 +7,45 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1455]
+  - **Description:** Retry the changelog push instead of queueing runs
+  - **Products impact:** none
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1455]: https://github.com/learningequality/kolibri-design-system/pull/1455
+
+
+
+- [#1452]
+  - **Description:** Run the changelog update on push to the branch a PR merged into
+  - **Products impact:** none
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1452]: https://github.com/learningequality/kolibri-design-system/pull/1452
+
+
+
+- [#1415]
+  - **Description:** Fix `KDateRange` rejecting the day of `firstAllowedDate` when that date has a time of day. The day was flagged as before the first allowed date and disabled in the calendar.
+  - **Products impact:** bugfix
+  - **Addresses:** https://github.com/learningequality/kolibri-design-system/issues/1414
+  - **Components:** KDateRange
+  - **Breaking:** no
+  - **Impacts a11y:** no
+  - **Guidance:** Kolibri's facility Data page subtracts a day from `firstAllowedDate` to work around this. After this fix, that workaround makes the day before the first log selectable, so it can be removed.
+
+[#1415]: https://github.com/learningequality/kolibri-design-system/pull/1415
+
+
+
 - [#1449]
   - **Description:** build(deps-dev): bump glob from 7.2.3 to 14.0.6
   - **Products impact:** Dev Dependency upgrade
@@ -840,6 +879,9 @@ Changelog is rather internal in nature. See release notes for the public overvie
   - **Guidance:** -.
 
 [#1243]: https://github.com/learningequality/kolibri-design-system/pull/1243
+
+
+
 - [#1416]
   - **Description:** Bumps KDS version to 5.10.1
   - **Products impact:** -.
