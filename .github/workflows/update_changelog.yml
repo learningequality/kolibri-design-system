@@ -8,10 +8,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: update-changelog-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   find-pr:
     runs-on: ubuntu-latest
@@ -45,7 +41,6 @@ jobs:
         uses: actions/checkout@v6.0.2
         with:
           ref: ${{ github.ref_name }}
-          fetch-depth: 0
           # Prevent later git operations from reusing the same authentication
           persist-credentials: false
 
@@ -68,8 +63,7 @@ jobs:
               }),
             );
 
-      - name: Extract and update Changelog
-        id: modify-changelog
+      - name: Write the changelog entry
         shell: python
         run: |
           import json
@@ -105,27 +99,41 @@ jobs:
               if changeline.startswith("- **Guidance:**"):
                   final_changelog += "\n" + pr_link_ref + "\n"
 
-          with open("CHANGELOG.md", "r") as f:
-              current_changelog = f.read()
-
-          new_changelog = current_changelog.replace("<!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->", final_changelog, 1)
-
-          with open("CHANGELOG.md", "w") as f:
-              f.write(new_changelog)
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "entry.md"), "w") as f:
+              f.write(final_changelog)
       - uses: actions/create-github-app-token@v3
         id: generate-token
         with:
           app-id: ${{ secrets.LE_BOT_APP_ID }}
           private-key: ${{ secrets.LE_BOT_PRIVATE_KEY }}
           permission-contents: write
-      - name: Commit updated CHANGELOG.md
+      - name: Commit and push the entry
+        env:
+          BRANCH: ${{ github.ref_name }}
+          TOKEN: ${{ steps.generate-token.outputs.token }}
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add CHANGELOG.md
-          git commit -m "Update CHANGELOG.md for PR #${PR_NUMBER}"
-      - name: Push changes
-        uses: ad-m/github-push-action@v1.3.0
-        with:
-          github_token: ${{ steps.generate-token.outputs.token }}
-          branch: ${{ github.ref_name }}
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth 1 origin "$BRANCH"
+            git reset --hard FETCH_HEAD
+            if grep -qF "[#${PR_NUMBER}]: " CHANGELOG.md; then
+              echo "CHANGELOG.md already has an entry for #${PR_NUMBER}"
+              exit 0
+            fi
+            python3 -c '
+          import os
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "entry.md")) as f:
+              entry = f.read()
+          with open("CHANGELOG.md") as f:
+              current = f.read()
+          with open("CHANGELOG.md", "w") as f:
+              f.write(current.replace("<!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->", entry, 1))
+          '
+            git commit -am "Update CHANGELOG.md for PR #${PR_NUMBER}"
+            if git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${BRANCH}"; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1
