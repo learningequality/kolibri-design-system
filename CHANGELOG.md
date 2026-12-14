@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1455]
+  - **Description:** Retry the changelog push instead of queueing runs
+  - **Products impact:** none
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1455]: https://github.com/learningequality/kolibri-design-system/pull/1455
+
+
+
 - [#1452]
   - **Description:** Run the changelog update on push to the branch a PR merged into
   - **Products impact:** none
