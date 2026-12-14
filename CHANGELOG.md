@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1452]
+  - **Description:** Run the changelog update on push to the branch a PR merged into
+  - **Products impact:** none
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1452]: https://github.com/learningequality/kolibri-design-system/pull/1452
+
+
+
 - [#1415]
   - **Description:** Fix `KDateRange` rejecting the day of `firstAllowedDate` when that date has a time of day. The day was flagged as before the first allowed date and disabled in the calendar.
   - **Products impact:** bugfix
