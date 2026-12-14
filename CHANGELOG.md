@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1454]
+  - **Description:** Merges release-v5 into develop
+  - **Products impact:** none.
+  - **Addresses:**-.
+  - **Components:** .
+  - **Breaking:**
+  - **Impacts a11y:**
+  - **Guidance:** .
+
+[#1454]: https://github.com/learningequality/kolibri-design-system/pull/1454
+
+
+
 - [#1455]
   - **Description:** Retry the changelog push instead of queueing runs
   - **Products impact:** none
