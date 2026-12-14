@@ -7,7 +7,7 @@
       :headingLevel="3"
       orientation="vertical"
       :thumbnailDisplay="display"
-      :thumbnailSrc="require('../common/hummingbird-large-cc-by-sa-4.jpg')"
+      :thumbnailSrc="require('../common/hummingbird-large-cc-by-sa-4.png')"
       :title="`With thumbnail display: '${display}'`"
     >
       <template #aboveTitle>

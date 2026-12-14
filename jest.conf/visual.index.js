@@ -64,14 +64,6 @@ const checkPageLoad = async (url, timeout = 30000) => {
   }
 };
 
-const validatePercyToken = () => {
-  if (!process.env.PERCY_TOKEN) {
-    throw new Error(
-      'PERCY_TOKEN environment variable is not set. Please set it to run visual tests.',
-    );
-  }
-};
-
 const runServerChecks = async () => {
   if (setupDone) return;
   setupDone = true;
@@ -87,11 +79,11 @@ const runServerChecks = async () => {
 
 module.exports = async () => {
   try {
-    validatePercyToken();
     await runServerChecks();
     return {
       rootDir: path.resolve(__dirname, '..'),
       preset: 'jest-puppeteer',
+      globalSetup: path.resolve(__dirname, './visual.globalSetup'),
       testTimeout: 50000,
       moduleFileExtensions: ['js', 'json', 'vue'],
       testNamePattern: '\\[Visual\\]',

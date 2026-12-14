@@ -8,7 +8,7 @@
     >
       <template #thumbnail>
         <KImg
-          :src="require('../common/hummingbird-large-cc-by-sa-4.jpg')"
+          :src="require('../common/hummingbird-large-cc-by-sa-4.png')"
           :style="{ width: '100%', height: '100%' }"
           aspectRatio="16:9"
           isDecorative

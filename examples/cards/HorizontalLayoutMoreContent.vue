@@ -8,7 +8,7 @@
       orientation="horizontal"
       :thumbnailDisplay="display"
       :thumbnailAlign="align"
-      :thumbnailSrc="require('../common/hummingbird-large-cc-by-sa-4.jpg')"
+      :thumbnailSrc="require('../common/hummingbird-large-cc-by-sa-4.png')"
       :title="`With thumbnail display: '${display}' and thumbnail align: '${align}'`"
     >
       <template #aboveTitle>

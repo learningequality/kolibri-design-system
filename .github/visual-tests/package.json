@@ -1,0 +1,8 @@
+{
+  "name": "visual-tests-upload",
+  "private": true,
+  "description": "Uploads each changed visual snapshot as its own artifact; kept out of the root package because @actions/artifact needs Node 22",
+  "dependencies": {
+    "@actions/artifact": "6.3.1"
+  }
+}

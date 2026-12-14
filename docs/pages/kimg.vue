@@ -70,7 +70,7 @@
           <DocsShowCode language="html">
             <span>
               <KImg
-                src="hummingbird.jpg"
+                src="hummingbird.png"
                 altText="A sitting hummingbird"
               />
             </span>
@@ -95,7 +95,7 @@
           <DocsShowCode language="html">
             <div>
               <KImg
-                src="hummingbird.jpg"
+                src="hummingbird.png"
                 altText="A sitting hummingbird"
               />
             </div>
@@ -121,7 +121,7 @@
 
       <DocsShowCode language="html">
         <KImg
-          src="hummingbird.jpg"
+          src="hummingbird.png"
           altText="A sitting hummingbird"
         />
       </DocsShowCode>
@@ -136,7 +136,7 @@
 
       <DocsShowCode language="html">
         <KImg
-          src="hummingbird.jpg"
+          src="hummingbird.png"
           isDecorative
         />
       </DocsShowCode>
@@ -169,7 +169,7 @@
           <DocsShowCode language="html">
             <div>
               <KImg
-                src="hummingbird.jpg"
+                src="hummingbird.png"
                 altText="A sitting hummingbird"
                 scaleType="centerInside"
                 :style="{ height: '200px', width: '100%', maxWidth: '500px' }"
@@ -197,7 +197,7 @@
           <DocsShowCode language="html">
             <div>
               <KImg
-                src="hummingbird.jpg"
+                src="hummingbird.png"
                 altText="A sitting hummingbird"
                 scaleType="contain"
                 :style="{ height: '200px', width: '100%', maxWidth: '500px' }"
@@ -225,7 +225,7 @@
           <DocsShowCode language="html">
             <div>
               <KImg
-                src="hummingbird.jpg"
+                src="hummingbird.png"
                 altText="A sitting hummingbird"
                 scaleType="fitXY"
                 :style="{ height: '200px', width: '100%', maxWidth: '500px' }"
@@ -264,7 +264,7 @@
           <DocsShowCode language="html">
             <div>
               <KImg
-                src="hummingbird.jpg"
+                src="hummingbird.png"
                 altText="A sitting hummingbird"
                 aspectRatio="4:3"
               />
@@ -334,7 +334,7 @@
         <template #html>
           <DocsShowCode language="html">
             <KImg
-              src="hummingbird.jpg"
+              src="hummingbird.png"
               altText="A sitting hummingbird"
             >
               <template #topLeft>
