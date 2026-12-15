@@ -1,4 +1,4 @@
-> **Deprecated:** This guide has been superseded. Please refer [here](./07_visual_testing_guide.md) for the latest visual testing guidance.
+> **Deprecated:** This guide has been superseded, and the Percy setup it describes has been removed. Please refer [here](./07_visual_testing_guide.md) for the latest visual testing guidance.
 
 # Visual Testing
 

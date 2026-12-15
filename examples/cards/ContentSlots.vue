@@ -8,7 +8,7 @@
     <KCard
       :to="{ path: '#guidelines' }"
       :headingLevel="4"
-      :thumbnailSrc="require('../common/hummingbird-large-cc-by-sa-4.jpg')"
+      :thumbnailSrc="require('../common/hummingbird-large-cc-by-sa-4.png')"
       thumbnailDisplay="large"
       :title="title"
     >

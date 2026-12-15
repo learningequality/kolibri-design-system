@@ -1,6 +1,9 @@
 <template>
 
-  <div class="visual-test-example">
+  <div
+    class="visual-test-example"
+    :data-visual-section="title"
+  >
     <div class="example-title">
       <p>{{ title }}</p>
     </div>

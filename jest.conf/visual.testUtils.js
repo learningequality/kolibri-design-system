@@ -1,4 +1,10 @@
-import percySnapshot from '@percy/puppeteer';
+import fs from 'node:fs';
+import path from 'node:path';
+import outputDir from './visual.outputDir';
+
+const DEFAULT_WIDTHS = [375, 1280];
+const DEFAULT_MIN_HEIGHT = 1024;
+const MAX_SLUG_LENGTH = 80;
 
 /**
  * Renders a Vue component within the VisualTestingPlayground.
@@ -25,6 +31,8 @@ import percySnapshot from '@percy/puppeteer';
  * Other keys correspond to named slots.
  */
 export async function renderComponentForVisualTest(component, props, slots = {}) {
+  // the mouse stays where the previous test left it, hovering the new component
+  await page.mouse.move(0, 0);
   const beforeRenderState = await page.evaluate(() => {
     const testing_playground = document.querySelector('#testing-playground');
     return testing_playground ? testing_playground.innerHTML : '';
@@ -72,19 +80,100 @@ export async function renderComponentForVisualTest(component, props, slots = {})
 }
 
 /**
- * Captures a visual snapshot of the current state of the page using Percy.
+ * Saves a screenshot of the current state of the page at each width, as
+ * `<slug>@<width>.png` in the visual output directory, with the title and top of
+ * each `VisualTestExample` in `<slug>@<width>.json`. The viewport is
+ * `minHeight` tall, or as tall as the page when the page is taller. A viewport
+ * already at the width and at least that tall is kept.
  *
- * @param {string} name - The name of the snapshot.
- * @param {Object} [options={}] - Additional options to customize the snapshot.
- * This can include options such as `widths`, `minHeight`, and some other Percy specific options.
+ * Resizing the viewport hides open dropdowns, so a test that snapshots one sets
+ * a viewport that fits before opening it.
  *
- * For a full list of available options, refer to the Percy documentation:
- * @see https://www.browserstack.com/docs/percy/take-percy-snapshots/snapshots-via-scripts#per-snapshot-configuration
+ * @param {string} name - The name of the snapshot, unique across all visual tests.
+ * @param {Object} [options={}]
+ * @param {number[]} [options.widths=[375, 1280]] - Viewport widths to capture.
+ * @param {number} [options.minHeight=1024]
  */
 export async function takeSnapshot(name, options = {}) {
   if (process.env.VISUAL_TESTING == 'true') {
-    await percySnapshot(page, name, options);
+    const slug = name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    if (!slug || slug.length > MAX_SLUG_LENGTH) {
+      throw new Error(
+        `Snapshot name "${name}" must give a slug of 1 to ${MAX_SLUG_LENGTH} characters`,
+      );
+    }
+    await waitForPageToSettle();
+    const viewport = page.viewport();
+    let resized = false;
+    const pageHeight = () => page.evaluate(() => document.documentElement.scrollHeight);
+    const resize = async (width, height) => {
+      const current = page.viewport();
+      if (!current || current.width !== width || current.height !== height) {
+        await page.setViewport({ width, height });
+        resized = true;
+        await waitForPageToSettle();
+        // responsive components re-lay out after a debounced resize listener
+        let previous;
+        let measured = await pageHeight();
+        for (let polls = 0; measured !== previous && polls < 20; polls++) {
+          await delay(250);
+          previous = measured;
+          measured = await pageHeight();
+        }
+      }
+    };
+    try {
+      for (const width of options.widths || DEFAULT_WIDTHS) {
+        const minHeight = options.minHeight || DEFAULT_MIN_HEIGHT;
+        const current = page.viewport();
+        const fits =
+          current &&
+          current.width === width &&
+          current.height >= Math.max(minHeight, await pageHeight());
+        if (!fits) {
+          await resize(width, minHeight);
+          await resize(width, Math.max(minHeight, await pageHeight()));
+        }
+        // `fullPage` and `captureBeyondViewport` resize the page while capturing,
+        // which hides open dropdowns
+        const screenshot = await page.screenshot({ captureBeyondViewport: false });
+        const sections = await page.evaluate(() =>
+          Array.from(document.querySelectorAll('[data-visual-section]'), element => ({
+            title: element.dataset.visualSection,
+            top: Math.round(element.getBoundingClientRect().top),
+          })),
+        );
+        const file = path.join(outputDir, `${slug}@${width}.png`);
+        try {
+          fs.writeFileSync(file, screenshot, { flag: 'wx' });
+          fs.writeFileSync(file.replace(/\.png$/, '.json'), JSON.stringify({ sections }));
+        } catch (error) {
+          if (error.code === 'EEXIST') {
+            throw new Error(`Snapshot "${name}" duplicates the slug of another: ${file}`);
+          }
+          throw error;
+        }
+      }
+    } finally {
+      if (resized) {
+        await page.setViewport(viewport);
+      }
+    }
   }
+}
+
+async function waitForPageToSettle() {
+  // the dev server keeps a live reload connection open, so in-flight requests never
+  // reach 0. `concurrency: 2` matches `networkidle2` in `visual.setup.js`.
+  await page.waitForNetworkIdle({ idleTime: 500, timeout: 10000, concurrency: 2 });
+  // `complete` is true for a failed image too, so a broken src cannot hang this
+  await page.waitForFunction(() => Array.from(document.images).every(img => img.complete), {
+    timeout: 10000,
+  });
+  await page.evaluate(() => document.fonts.ready.then(() => true));
 }
 
 export async function delay(time) {

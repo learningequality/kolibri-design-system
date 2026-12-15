@@ -1,6 +1,6 @@
 # Visual Testing
 
-KDS has a visual testing system that allows you to take Percy snapshots of how KDS components look in different browsers and compare them with previously set baseline versions. This enables you to quickly see visual differences resulting from changes in a pull request.
+KDS has a visual testing system that takes screenshots of KDS components in Chrome and compares them with the screenshots of the pull request's base commit. This enables you to quickly see visual differences resulting from changes in a pull request.
 
 > **Note:** The original approach to structuring visual tests is now deprecated. For reference, you can find the archived documentation [here](./08_deprecated_visual_testing_guide.md).
 
@@ -8,13 +8,6 @@ KDS has a visual testing system that allows you to take Percy snapshots of how K
 
 - Ensure Node.js version is >= 20.x and all dependencies from package.json are installed.
 - Make sure nothing is running on `port:4000`
-- Obtain your `PERCY_TOKEN`:
-
-### Percy token
-
-- Create a [BrowserStack Percy](https://percy.io/) account.
-- Go to the _Percy Dashboard_ and create a new project.
-- Find your `PERCY_TOKEN` in the _Project settings_.
 
 ## Run tests locally
 
@@ -26,12 +19,6 @@ KDS has a visual testing system that allows you to take Percy snapshots of how K
      yarn install
      ```
 
-   - Set the `PERCY_TOKEN` environment variable:
-
-     ```bash
-     export PERCY_TOKEN=<your-percy-token>
-     ```
-
 2. **Run visual tests:**
 
    - Execute the tests:
@@ -40,9 +27,18 @@ KDS has a visual testing system that allows you to take Percy snapshots of how K
      yarn test:visual
      ```
 
-3. **Check results:**
+   - Each snapshot is saved as `<name>@<width>.png` in `.visual-snapshots`, or in the directory `VISUAL_OUTPUT_DIR` names, with the title and position of each `VisualTestExample` in `<name>@<width>.json`. A run first deletes the files a previous run left there.
 
-   - Go to the Percy Dashboard and review the results for the latest Percy build.
+3. **Compare with another run:**
+
+   - Save the first run's screenshots elsewhere, make your change, run the tests again, and compare:
+
+     ```bash
+     node utils/visualDiff.js <first run's directory> .visual-snapshots <output directory>
+     ```
+
+   - Snapshots are compared section by section: a section runs from one `VisualTestExample`'s title to the next, and sections are matched by title, so adding or removing one example does not mark those below it as changed. A page without examples is one section.
+   - `changes.json` in the output directory lists the snapshots that changed, were added or were removed, and the sections of each. `changed/` holds one image per snapshot, `visual--<name>@<width>--<status>.png`, with a row for each section that differs, labelled CHANGED, ADDED or REMOVED: a changed section before (left) and after (right) with the differing areas outlined, an added one beside a +, a removed one beside a −. `full/` holds the full-size screenshots. Each comparison first deletes the `changed/`, `full/` and `changes.json` a previous one left there.
 
 ## Create visual tests for a component
 
@@ -87,7 +83,7 @@ import KTextboxVisualTest from '~~/lib/KTextbox/__tests__/components/KTextboxVis
 Vue.component('KTextboxVisualTest', KTextboxVisualTest);
 ```
 
-5. **Add `visual.spec.js`** for `KTextbox` ([`/lib/KTextbox/__tests__/visual.spec.js`](../lib/KTextbox/__tests__/visual.spec.js)). Use `renderComponentForVisualTest` and `takeSnapshot` to capture the `KTextboxVisualTest` snapshot. **Be sure to use `describe.visual` or `it.visual` instead of the default Jest notations.** For a full list of available snapshot options for `takeSnapshot`, refer to the [Percy documentation](https://www.browserstack.com/docs/percy/take-percy-snapshots/snapshots-via-scripts#per-snapshot-configuration).
+5. **Add `visual.spec.js`** for `KTextbox` ([`/lib/KTextbox/__tests__/visual.spec.js`](../lib/KTextbox/__tests__/visual.spec.js)). Use `renderComponentForVisualTest` and `takeSnapshot` to capture the `KTextboxVisualTest` snapshot. **Be sure to use `describe.visual` or `it.visual` instead of the default Jest notations.** `takeSnapshot` takes `widths` (default `[375, 1280]`) and `minHeight`, the viewport height (default `1024`); the viewport grows to the page's height when the page is taller. Snapshot names must be unique across all visual tests. Resizing the viewport hides open dropdowns, so a test that snapshots an open one first sets the viewport with `page.setViewport` to the snapshot's width and at least `minHeight` and the page's height; `takeSnapshot` keeps a viewport that already fits.
    
 ```javascript
 import { renderComponentForVisualTest, takeSnapshot } from '../../../jest.conf/visual.testUtils';
@@ -102,15 +98,13 @@ describe.visual('KTextbox visual tests', () => {
 
 ```
 
-6. **Run the tests and preview the results** in your Percy Dashboard.
+6. **Run the tests and preview the screenshots** in `.visual-snapshots`.
 
 ```bash
 yarn test:visual
 ```
 
-7. If everything looks good, open a pull request. **One of the Learning Equality Browserstack team members must approve our GitHub Actions workflow to run Percy for the KDS project**. Once approved, visual tests are run automatically and the results are reported as a comment containing a link to the Percy build.
-
-**Note:** Developers outside of Learning Equality can only review the visual changes for local test runs.
+7. If everything looks good, open a pull request. The _Visual tests_ workflow captures the pull request and compares it with the screenshots that the _Visual baseline_ workflow saved for the base commit, or captures the base commit when they have expired. A comment on the pull request then lists each changed, added or removed snapshot with a link to its image, which shows each section that differs as described in step 3. The links need a GitHub login. The run's `visual-changes-full-size` artifact holds the changed snapshots at full size, and `visual-snapshots` every screenshot of the pull request.
 
 ## Simulate interactions
 
@@ -173,7 +167,7 @@ Besides `click`, you can import other utilities for simulating user interactions
 
 ## Development preview
 
-When developing visual tests, it is more efficient to preview them locally rather than wait for a Percy build each time.
+When developing visual tests, it is more efficient to preview them locally rather than wait for the visual tests each time.
 
 You can use the [playground page](../docs/pages/playground/index.vue). Simply import `ComponentVisualTest.vue`, run the KDS development server with `yarn dev`, and navigate to [http://localhost:4000/playground](http://localhost:4000/playground). There, you will see the page that will later be snapshotted.
 
@@ -209,7 +203,7 @@ The visual testing mechanism uses the following dependencies to ensure component
 
 - **Puppeteer:** for interacting with the testing environment and the rendered components.
 - **Jest-Puppeteer:** to provide all required configuration to run tests using Puppeteer.
-- **Percy:** to take snapshots for comparing visual diffs.
+- **looks-same** and **pngjs:** to compare screenshots ([_visualDiff.js_](../utils/visualDiff.js)).
 
 The key parts of the mechanism include:
 
@@ -217,11 +211,17 @@ The key parts of the mechanism include:
 
    - [**_visual.index.js_**](../jest.conf/visual.index.js): Configures Jest-Puppeteer and includes server checks to ensure the visual testing playground is up and running.
    - [**_visual.setup.js_**](../jest.conf/visual.setup.js): Sets up global functions and constants needed for visual tests.
+   - [**_visual.globalSetup.js_**](../jest.conf/visual.globalSetup.js): Deletes the previous run's screenshots before each run, `--watch` runs included.
 
 2. **Utility Functions** [**_(visual.testUtils.js)_**](../jest.conf/visual.testUtils.js): We are also using a separate file that contains all the utility functions that are needed for writing visual tests.
 
 3. **Visual Testing Playground** ([**_testing-playground.vue_**](../docs/pages/testing-playground.vue)):
    - A dedicated page rendered by the devserver for component visual testing, ensuring expected visual behavior under various conditions.
    - The visual test command runs the devserver and once the server is up and the testing playground page is loaded, the visual tests are executed and the required components are rendered dynamically based on messages received from the test runner.
+
+4. **Workflows**:
+   - [_visual_baseline.yml_](../.github/workflows/visual_baseline.yml) captures every commit pushed to `develop` or a `release-v*` branch and keeps its screenshots as the `visual-baseline` artifact for 90 days.
+   - [_visual_tests.yml_](../.github/workflows/visual_tests.yml) captures a pull request's merge commit, compares it with the baseline of the merge commit's base parent, uploads each changed snapshot's image as its own unzipped artifact, `visual--<name>@<width>--<changed|added|removed>.png`, and uploads all its screenshots as `visual-snapshots`.
+   - [_visual_tests_comment.yml_](../.github/workflows/visual_tests_comment.yml) runs from the default branch after each pull request run and comments links to those artifacts. It trusts nothing from the run but the artifact names.
 
 </details>

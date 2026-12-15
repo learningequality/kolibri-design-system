@@ -1,23 +1,38 @@
 const GithubAPI = require('./GithubAPI');
 
-async function generateComment(percyUrl) {
-  return `
-### Percy Visual Test Results
+const VISUAL_COMMENT_MARKER = '<!-- visual-tests-comment -->';
+const VISUAL_COMMENT_MAX_ROWS = 60;
+const VISUAL_ARTIFACT_NAME = /^visual--([a-z0-9-]{1,80})@(\d{2,4})--(changed|added|removed)\.png$/;
+const VISUAL_STATUS_LABELS = {
+  changed: '🟨 **CHANGED**',
+  added: '🟩 **ADDED**',
+  removed: '🟥 **REMOVED**',
+};
 
-**Percy Dashboard:** [View Detailed Report](${percyUrl})
+function generateVisualComment({ snapshots, head, runUrl }) {
+  if (snapshots.length === 0) {
+    return `${VISUAL_COMMENT_MARKER}
+No visual changes at ${head}.
 
-**Environment:**
-- **Node.js Version:** 20.x
-- **OS:** Ubuntu-latest
+[Workflow run](${runUrl})`;
+  }
+  const rows = snapshots
+    .slice(0, VISUAL_COMMENT_MAX_ROWS)
+    .map(({ slug, width, status, id }) =>
+      `| [${slug} @ ${width}](${runUrl}/artifacts/${id}) | ${VISUAL_STATUS_LABELS[status]} |`
+    );
+  const more = snapshots.length - rows.length;
+  return `${VISUAL_COMMENT_MARKER}
+${snapshots.length} snapshot(s) differ from the base at ${head}; the links need a GitHub login.
 
-**Instructions for Reviewers:**
-- Click on the [Percy Dashboard](${percyUrl}) link to view detailed visual diffs.
-- Review the visual changes highlighted in the report.
-- Approve or request changes based on the visual differences.
-`;
+| Snapshot | Status |
+| --- | --- |
+${rows.join('\n')}
+${more > 0 ? `\n${more} more not shown.\n` : ''}
+[Workflow run](${runUrl})`;
 }
 
-async function findComment(github, context, issue_number) {
+async function findVisualComment(github, context, issue_number) {
   let comment;
   let page = 1
   while (!comment) {
@@ -31,12 +46,96 @@ async function findComment(github, context, issue_number) {
     if (!comments.length) {
       return;
     }
-    comment = comments.find(c => c.body && c.body.includes('### Percy Visual Test Results'));
+    comment = comments.find(c =>
+      c.user?.login === 'github-actions[bot]' && c.body?.includes(VISUAL_COMMENT_MARKER)
+    );
     if (comment) {
       return comment.id.toString()
     }
     page += 1;
   }
+}
+
+/**
+ * Run on completion of a "Visual tests" workflow run. Will create or update a comment
+ * on the run's pull request that links the artifact of each snapshot that differs.
+ */
+const commentVisualChanges = async ({context, github, core}) => {
+  const { owner, repo } = context.repo;
+  const run = context.payload.workflow_run;
+
+  const pulls = await github.paginate(github.rest.pulls.list, {
+    owner,
+    repo,
+    state: 'open',
+    per_page: 100,
+  });
+  const matching = pulls.filter((pull) =>
+    pull.head.sha === run.head_sha &&
+    pull.head.repo?.full_name === run.head_repository.full_name
+  );
+  if (matching.length !== 1) {
+    core.info(`${matching.length} open pull requests have head ${run.head_sha}; not commenting`);
+    return;
+  }
+  const issue_number = matching[0].number;
+
+  const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+    owner,
+    repo,
+    run_id: run.id,
+    per_page: 100,
+  });
+  const snapshots = artifacts
+    .map(({ id, name }) => ({ id, match: VISUAL_ARTIFACT_NAME.exec(name) }))
+    .filter(({ match }) => match)
+    .map(({ id, match: [, slug, width, status] }) => ({ id, slug, width: Number(width), status }))
+    .sort((a, b) => a.slug === b.slug ? a.width - b.width : a.slug < b.slug ? -1 : 1);
+
+  const comment_id = await findVisualComment(github, context, issue_number);
+  if (snapshots.length === 0 && !comment_id) {
+    return;
+  }
+
+  const body = generateVisualComment({
+    snapshots,
+    head: run.head_sha.slice(0, 7),
+    runUrl: `${context.serverUrl}/${owner}/${repo}/actions/runs/${run.id}`,
+  });
+  if (comment_id) {
+    await github.rest.issues.updateComment({ owner, repo, comment_id, body });
+  } else {
+    await github.rest.issues.createComment({ owner, repo, issue_number, body });
+  }
+}
+
+/**
+ * Will return the id of a "Visual baseline" workflow run for the commit whose
+ * screenshots have not expired, if there is one.
+ */
+const findVisualBaselineRun = async ({context, github, core, sha}) => {
+  const { owner, repo } = context.repo;
+  const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
+    owner,
+    repo,
+    status: 'success',
+    head_sha: sha,
+    per_page: 100,
+  });
+  const baselines = runs.filter((run) => run.path === '.github/workflows/visual_baseline.yml');
+  for (const run of baselines) {
+    const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+      owner,
+      repo,
+      run_id: run.id,
+      name: 'visual-baseline',
+    });
+    if (data.artifacts.some((artifact) => !artifact.expired)) {
+      core.info(`Using the baseline from ${run.html_url}`);
+      return run.id;
+    }
+  }
+  core.notice(`No baseline for ${sha}; capturing the base commit instead`);
 }
 
 /**
@@ -238,8 +337,8 @@ const updateReleasedItemsStatuses = async ({context, github, projectNumber}) => 
 
 
 module.exports = {
-  findComment,
-  generateComment,
+  commentVisualChanges,
+  findVisualBaselineRun,
   synchronizeProjectsStatuses,
   updateReleasedItemsStatuses,
 };

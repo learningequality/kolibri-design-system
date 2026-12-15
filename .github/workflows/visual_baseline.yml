@@ -1,0 +1,43 @@
+name: Visual baseline
+
+on:
+  push:
+    branches:
+      - develop
+      - 'release-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture visual baseline
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '20.x'
+          package-manager-cache: false
+      - name: Install dependencies
+        run: |
+          yarn --frozen-lockfile
+          npm rebuild node-sass
+      - name: Download Chromium
+        run: npx puppeteer browsers install chrome
+      - name: Extract jsdocs and environment info
+        run: yarn pregenerate
+      - name: Capture screenshots
+        run: yarn test:visual
+        env:
+          VISUAL_OUTPUT_DIR: ${{ runner.temp }}/visual-baseline
+      - uses: actions/upload-artifact@v7
+        with:
+          name: visual-baseline
+          path: ${{ runner.temp }}/visual-baseline
+          retention-days: 90
+          if-no-files-found: error

@@ -22,6 +22,9 @@ docs/jsdocs.js
 .idea
 kolibri-design-system.iml
 
+# visual test screenshots
+.visual-snapshots
+
 # dev playground
 docs/pages/playground/index.vue
 

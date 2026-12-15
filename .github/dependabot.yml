@@ -15,6 +15,13 @@ updates:
         patterns:
           - "@babel/*"
 
+  - package-ecosystem: "npm"
+    directory: "/.github/visual-tests"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+
   # Maintain dependencies for Github Actions
   - package-ecosystem: "github-actions"
     directory: "/"
