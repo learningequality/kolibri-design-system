@@ -137,9 +137,13 @@
       cursor: pointer;
       outline: none;
 
-      &:hover:not(.is-disabled),
       &.is-active:not(.is-disabled),
       body[modality='keyboard'] &.is-active {
+        background-color: $ui-menu-item-hover-color;
+      }
+
+      // A browser without :focus-within drops every selector in a list that contains it
+      .ui-menu:not(:focus-within) &:hover:not(.is-disabled) {
         background-color: $ui-menu-item-hover-color;
       }
 
