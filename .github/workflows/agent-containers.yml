@@ -1,0 +1,20 @@
+name: Publish agent-containers targets
+
+on:
+  push:
+    branches: ["develop"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    strategy:
+      matrix:
+        target: [docs]
+    uses: learningequality/agent-containers/.github/workflows/publish.yml@main
+    with:
+      target: ${{ matrix.target }}
+      paths: "package.json yarn.lock .dockerignore docker/**"
+      tool-ref: main
+    permissions:
+      contents: read
+      packages: write
