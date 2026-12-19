@@ -1,0 +1,20 @@
+services:
+  docs:
+    build: .
+    x-agent:
+      commands:
+        serve: HOST=0.0.0.0 yarn dev
+        test: yarn test
+        lint: yarn run pregenerate && yarn run lint
+      hosts:
+        - registry.yarnpkg.com
+        - registry.npmjs.org
+        - github.com
+        - objects.githubusercontent.com
+        - release-assets.githubusercontent.com
+      ports:
+        "4000": {env: KDS_PORT}
+      # While compiling, Nuxt answers 200 with its loading screen, which has no `window.__NUXT__`.
+      ready:
+        command: curl -fsS http://127.0.0.1:4000/ | grep -q window.__NUXT__
+        timeout: 900
