@@ -12,7 +12,7 @@ ENV HOME=/opt/home \
 WORKDIR /opt/kds
 COPY package.json yarn.lock ./
 RUN mkdir "$HOME" && \
-  yarn install --frozen-lockfile --non-interactive && \
+  yarn install --frozen-lockfile --non-interactive --ignore-platform && \
   cd / && rm -rf /opt/kds && \
   chmod -R a+rwX "$HOME" "$YARN_CACHE_FOLDER" "$npm_config_cache"
 
