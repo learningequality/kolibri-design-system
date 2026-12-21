@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1461]
+  - **Description:** build(deps): bump http-cache-semantics from 4.1.1 to 4.3.0
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1461]: https://github.com/learningequality/kolibri-design-system/pull/1461
+
+
+
 - [#1458]
   - **Description:** Internal: refresh the copied automation.yml so it matches the current shared template
   - **Products impact:** none
