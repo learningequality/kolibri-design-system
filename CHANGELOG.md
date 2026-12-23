@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1462]
+  - **Description:** build(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1462]: https://github.com/learningequality/kolibri-design-system/pull/1462
+
+
+
 - [#1461]
   - **Description:** build(deps): bump http-cache-semantics from 4.1.1 to 4.3.0
   - **Products impact:** Dev Dependency upgrade
