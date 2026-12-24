@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1467]
+  - **Description:** build(deps-dev): bump @jest/globals from 30.3.0 to 30.5.2
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1467]: https://github.com/learningequality/kolibri-design-system/pull/1467
+
+
+
 - [#1468]
   - **Description:** build(deps-dev): bump jest from 30.2.0 to 30.5.2
   - **Products impact:** Dev Dependency upgrade
