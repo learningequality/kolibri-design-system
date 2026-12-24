@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1424]
+  - **Description:** Pins `vue2-teleport` to 1.1.4 to restore docs server-side rendering.
+  - **Products impact:** bugfix
+  - **Addresses:** https://github.com/learningequality/kolibri-design-system/issues/1418
+  - **Components:** KOverlay
+  - **Breaking:** no
+  - **Impacts a11y:** no
+  - **Guidance:** -
+
+[#1424]: https://github.com/learningequality/kolibri-design-system/pull/1424
+
+
+
 - [#1463]
   - **Description:** build(deps): bump axios from 1.20.0 to 1.23.0
   - **Products impact:** Dev Dependency upgrade
