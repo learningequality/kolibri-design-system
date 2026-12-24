@@ -38,7 +38,7 @@ jobs:
     steps:
 
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.ref_name }}
           # Prevent later git operations from reusing the same authentication
