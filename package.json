@@ -44,7 +44,7 @@
     "vue": "2",
     "vue-intl": "3.1.0",
     "vue2-teleport": "1.1.4",
-    "xstate": "4.38.3"
+    "xstate": "5.33.5"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
