@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1468]
+  - **Description:** build(deps-dev): bump jest from 30.2.0 to 30.5.2
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1468]: https://github.com/learningequality/kolibri-design-system/pull/1468
+
+
+
 - [#1424]
   - **Description:** Pins `vue2-teleport` to 1.1.4 to restore docs server-side rendering.
   - **Products impact:** bugfix
