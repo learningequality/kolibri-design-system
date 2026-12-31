@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1472]
+  - **Description:** build(deps-dev): bump glob from 14.0.6 to 15.0.14
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1472]: https://github.com/learningequality/kolibri-design-system/pull/1472
+
+
+
 - [#1474]
   - **Description:** build(deps): bump js-yaml from 3.15.2 to 3.15.3
   - **Products impact:** Dev Dependency upgrade
