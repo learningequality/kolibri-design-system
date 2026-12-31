@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1459]
+  - **Description:** Add a dev container that agents run through `agent-containers`, and the workflow that publishes it
+  - **Products impact:** none
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1459]: https://github.com/learningequality/kolibri-design-system/pull/1459
+
+
+
 - [#1467]
   - **Description:** build(deps-dev): bump @jest/globals from 30.3.0 to 30.5.2
   - **Products impact:** Dev Dependency upgrade
