@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1474]
+  - **Description:** build(deps): bump js-yaml from 3.15.2 to 3.15.3
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1474]: https://github.com/learningequality/kolibri-design-system/pull/1474
+
+
+
 - [#1459]
   - **Description:** Add a dev container that agents run through `agent-containers`, and the workflow that publishes it
   - **Products impact:** none
