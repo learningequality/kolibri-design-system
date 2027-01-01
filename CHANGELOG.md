@@ -7,6 +7,19 @@ Changelog is rather internal in nature. See release notes for the public overvie
 <!-- [DO NOT REMOVE-USED BY GH ACTION] PASTE CHANGELOG -->
 
 
+- [#1476]
+  - **Description:** build(deps-dev): bump rimraf from 3.0.2 to 6.1.6
+  - **Products impact:** Dev Dependency upgrade
+  - **Addresses:** -
+  - **Components:** -
+  - **Breaking:** -
+  - **Impacts a11y:** -
+  - **Guidance:** -
+
+[#1476]: https://github.com/learningequality/kolibri-design-system/pull/1476
+
+
+
 - [#1473]
   - **Description:** build(deps): bump ws from 7.5.14 to 7.5.16
   - **Products impact:** Dev Dependency upgrade
