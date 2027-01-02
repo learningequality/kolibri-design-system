@@ -251,6 +251,9 @@
       },
       /** Updates dateRange object with dates selected through calendar click */
       setSelectedDatesFromCalendar(dates) {
+        // Pending changes from the inputs are older than this selection
+        this.debouncedSetStartDate.cancel();
+        this.debouncedSetEndDate.cancel();
         this.dateRange = {
           start: this.getDateString(dates['start']),
           end: this.getDateString(dates['end']),

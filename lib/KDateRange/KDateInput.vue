@@ -101,9 +101,8 @@
     },
     methods: {
       handleInput(val) {
-        if (val) {
-          this.$emit('updateDate', val);
-        }
+        // An emptied input reports '', but KDateRange uses null for "no date"
+        this.$emit('updateDate', val || null);
       },
       disableNativeCalendar(e) {
         e.preventDefault();
